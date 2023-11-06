@@ -1,4 +1,4 @@
-### nest cli : nest generate
+## nest cli : nest generate
 ```bash
 nest generate <schematic> <name> [options]
 nest g <schematic> <name> [options]
