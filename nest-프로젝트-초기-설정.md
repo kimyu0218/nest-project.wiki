@@ -1,13 +1,18 @@
-### nestjs cli 설치
+## nestjs cli 설치
 ```bash
 npm i -g @nestjs/cli
 ```
 
-### nest 프로젝트 생성
+<br>
+
+## nest 프로젝트 생성
 ```bash
 nest new nest-project --strict
 ```
 
+<br>
+
+## 코드 포맷팅 설정
 ### eslint 설정 추가
 ```bash
 # eslint-config-airbnb-typescript
