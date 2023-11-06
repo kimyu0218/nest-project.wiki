@@ -65,6 +65,12 @@ export class CreateMemberDto {
 ```
 
 마지막으로 유효성을 검사하는 `ValidationPipe`를 정의한다. (`ValidationPipe`는 기본적으로 nest에 내장된 파이프이므로 더 많은 옵션을 제공하는 내장 파이프를 사용하는 것을 권장한다.)
+
+```bash
+nest generate pipe validation
+nest g pi validation
+```
+
 ```ts
 import {
   ArgumentMetadata,
