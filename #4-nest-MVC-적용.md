@@ -17,6 +17,8 @@ app.setBaseViewsDir(join(__dirname, '..', 'views'));
 app.setViewEngine('hbs');
 ```
 
+<br>
+
 ## view 렌더링
 `views` 디렉토리를 생성하고 하위에 `index.hbs` 템플릿을 생성한다.
 ```hbs
