@@ -122,7 +122,7 @@ decrypt(text: Buffer): Buffer {
 })
 ```
 
-아래 코드는 `CryptoService`를 활용하여 데이터를 암호화하고 복호화하는 코드다.
+아래 코드는 `CryptoService`를 활용하여 데이터를 암호화하고 복호화한다.
 ```ts
 const encRes: Buffer = this.cryptoService.encrypt(
    JSON.stringify(data),
