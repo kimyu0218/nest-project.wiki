@@ -127,5 +127,5 @@ decrypt(text: Buffer): Buffer {
 const encRes: Buffer = this.cryptoService.encrypt(
    JSON.stringify(data),
 );
-const decRes: Buffer = this.cryptoService.decrypt(encRes).toString();
+const decRes: string = this.cryptoService.decrypt(encRes).toString();
 ```
