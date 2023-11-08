@@ -6,6 +6,26 @@ npm install --save @nestjs/typeorm typeorm mysql2
 
 <br>
 
+## 개체 정의
+```ts
+import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+
+@Entity()
+export class Member {
+  @PrimaryGeneratedColumn()
+  id: number;
+
+  @Column()
+  nickname: string;
+
+  @Column()
+  age: number;
+}
+
+```
+
+<br>
+
 ## provider
 
 서비스, 레포지토리, 팩토리 등 많은 클래스들이 공급자로 취급되고, 의존성으로 주입될 수 있다.
@@ -124,4 +144,65 @@ constructor(
 <br>
 
 ### 방법 2) TypeOrmModule (+ 생성자 기반 주입)
+이번엔 `DataSource` 대신 `TypeOrmModule`을 이용하여 데이터베이스를 연결해보자.
 
+다음 명령을 통해 feature 모듈을 생성한다.
+```bash
+nest generate module feature
+```
+
+생성된 `feature.module.ts`에 다음 코드를 작성한다. 1번 방법과 동일하게 `ConfigService`를 주입하여 환경변수에 접근한다.
+```ts
+import { Module } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+
+@Module({
+  imports: [
+    TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => {
+        return {
+          type: 'mysql',
+          host: configService.get('db_host'),
+          port: configService.get<number>('db_port'),
+          username: configService.get('db_username'),
+          password: configService.get('db_password'),
+          database: configService.get('db_database'),
+          entities: [],
+          synchronize: true,
+          autoLoadEntities: true,
+        };
+      },
+    }),
+  ],
+})
+export class FeatureModule {}
+```
+
+> [!NOTE]
+> 수동으로 `entities` 배열에 개체를 추가하는 작업은 매우 귀찮다. 이를 해결하기 위해 `autoLoadEntities` 속성을 `true`로 설정하여 개체를 자동으로 로드한다. `forFeature()` 메서드로 등록된 모든 개체는 `entities` 배열에 자동으로 추가된다.
+
+이제 `forFeature()` 메서드로 개체를 등록해보자. 모듈 파일에 `TypeOrmModule.forFeature()`로 현재 범위에 어떤 레포지토리가 등록되어야 하는지 정의한다.
+```ts
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Member } from './entities/member.entity';
+import { MembersController } from './members.controller';
+import { MembersService } from './members.service';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Member])],
+  controllers: [MembersController],
+  providers: [MembersService],
+})
+export class MembersModule {}
+```
+
+typeorm을 사용하는 경우, `@InjectRepository()` 데코레이터로 레포지토리를 간단하게 주입할 수 있다.
+```ts
+constructor(
+  @InjectRepository(Member)
+  private membersRepository: Repository<Member>,
+) {}
+```
